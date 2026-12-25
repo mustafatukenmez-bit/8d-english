@@ -224,7 +224,7 @@ function plainSentence(q){ return esc(q.s).replace("___", '<span class="gap">?</
 function makeHostNet(code, onMsg, onStatus){
   const net = {conns:[], bc:null, peer:null, send(){}};
   const deliver = (m, reply) => onMsg(m, reply);
-  try {
+  if (!location.search.includes("nobc")) try {
     net.bc = new BroadcastChannel("ww5d-" + code);
     net.bc.onmessage = e => deliver(e.data, d => net.bc.postMessage(d));
   } catch(e) {}
@@ -248,7 +248,7 @@ function makeHostNet(code, onMsg, onStatus){
 }
 function makeTeamNet(code, onMsg, onStatus){
   const net = {bc:null, conn:null, peer:null, closed:false};
-  try {
+  if (!location.search.includes("nobc")) try {
     net.bc = new BroadcastChannel("ww5d-" + code);
     net.bc.onmessage = e => onMsg(e.data);
   } catch(e) {}
